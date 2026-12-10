@@ -1,0 +1,19 @@
+# Python environment
+.venv/
+.idea/
+__pycache__/
+*.py[cod]
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# ADNI datasets and generated CSV files
+*.csv
+data/raw/
+data/processed/
+
+# Trained models
+models/
+*.joblib
+*.pkl
