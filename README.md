@@ -4,7 +4,7 @@ Federated Learning for Cognitive Diagnosis Prediction
 
 1. Project Overview
 
-FedCognitAI is an educational machine learning project that predicts the next visit cognitive diagnosis label using longitudinal data from the Alzheimer’s Disease Neuroimaging Initiative (ADNI).
+FedCognitAI is an educational machine learning project that predicts the cognitive diagnosis at a participant’s next visit using longitudinal data from the Alzheimer’s Disease Neuroimaging Initiative (ADNI).
 
 The project implements and compares two machine learning approaches:
 
@@ -13,7 +13,7 @@ The project implements and compares two machine learning approaches:
 
 2. Dataset
 
-The project uses ADNI longitudinal data.
+The project uses longitudinal ADNI data.
 
 The prediction task involves three diagnosis classes:
 
@@ -34,7 +34,7 @@ Selected features include:
 Centralized Model
 
 * Algorithm: SGDClassifier
-* Preprocessing: Imputation, Standardization and One-Hot Encoding
+* Preprocessing: Imputation, Standardization, and One-Hot Encoding
 
 Federated Model
 
@@ -70,25 +70,25 @@ Both models are evaluated using:
 * Confusion Matrix
 * Classification Report
 
-Test Results
+6. Experimental Results
 
 Metric	Centralized	Federated
 Accuracy	0.9162	0.9162
 Macro Precision	0.9286	0.9286
 Macro Recall	0.8963	0.8963
-Macro F1	0.9091	0.9091
+Macro F1-score	0.9091	0.9091
 
-Both models achieved identical predictions on the test dataset.
+Both models achieved identical predictions on the test dataset, as reported by the project.
 
-6. Application
+7. Interactive Application
 
 The project includes an interactive Streamlit application with three main sections:
 
-1. Prediction
-2. Model Comparison
-3. About Project
+* Prediction
+* Model Comparison
+* About Project
 
-7. Technologies
+8. Technologies
 
 * Python
 * Pandas
@@ -98,7 +98,7 @@ The project includes an interactive Streamlit application with three main sectio
 * Altair
 * Joblib
 
-8. Installation and Execution
+9. Installation and Execution
 
 Install the required dependencies:
 
@@ -108,13 +108,13 @@ Run the application:
 
 streamlit run app.py
 
-9. Limitations
+10. Limitations
 
 * Federated clients are simulated locally.
 * Data preprocessing is currently performed centrally.
 * The project does not represent deployment across independent hospitals.
 * Model predictions are not intended for clinical diagnosis.
 
-10. Disclaimer
+11. Disclaimer
 
 This project is developed for academic research and educational purposes only. Its predictions must not be used as a substitute for professional medical diagnosis.
