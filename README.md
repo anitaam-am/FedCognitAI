@@ -365,5 +365,64 @@ FedCognitAI is developed for academic research and educational purposes only.
 The project is not a clinically validated diagnostic system. Its predictions must not be used as a substitute for professional medical assessment or diagnosis.
 
 ⸻
+## Problem Statement
+
+The project aims to predict the next-visit cognitive diagnosis
+(CN, MCI, or AD) using longitudinal ADNI data.
+
+It compares centralized machine learning with federated
+learning using the FedAvg algorithm.
+
+## Target Users
+
+- Artificial Intelligence students
+- Machine Learning researchers
+- Students interested in Federated Learning
+- Academic project evaluators
+
+This application is not intended for clinical use.
+
+## Technologies and Their Roles
+
+- Python: Main programming language.
+- Pandas: Data loading and manipulation.
+- NumPy: Numerical computations.
+- Scikit-learn: Preprocessing, model training and evaluation.
+- Joblib: Saving and loading trained models.
+- Streamlit: Interactive application interface.
+- Altair: Performance visualization.
+
+## How to Use the Application
+
+1. Install the required dependencies:
+
+   pip install -r requirements.txt
+
+2. Run the application:
+
+   streamlit run app.py
+
+3. Open the Prediction tab.
+4. Enter the required patient features.
+5. Click Predict Next Diagnosis.
+6. Compare centralized and federated predictions.
+7. Open Model Comparison to view performance metrics.
+8. Open About Project to review project information.
+
+## Expected Output
+
+The application provides:
+
+- Predicted diagnosis labels.
+- Class probability estimates.
+- Centralized and federated prediction comparison.
+- Model performance metrics.
+- Interactive performance charts.
+
+## Ethical Considerations
+
+This project is developed for educational and academic
+research purposes only. Predictions must not be used
+for clinical diagnosis or medical decisions.
 
 FedCognitAI | Academic Artificial Intelligence Project
