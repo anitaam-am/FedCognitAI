@@ -458,10 +458,39 @@ with tab2:
 
         st.subheader("Model Agreement")
 
-        st.success(
-            "Both models achieved identical predictions "
-            "on the test dataset."
+        predictions_path = (
+                processed_folder / "model_predictions.csv"
         )
+
+        if predictions_path.exists():
+
+            predictions_df = pd.read_csv(
+                predictions_path
+            )
+
+            agreement = predictions_df[
+                "PREDICTIONS_MATCH"
+            ].astype(str).str.lower().eq("true").mean()
+
+            if agreement == 1:
+
+                st.success(
+                    "Both models achieved identical predictions "
+                    "on the test dataset."
+                )
+
+            else:
+
+                st.warning(
+                    f"Prediction Agreement: {agreement:.2%}"
+                )
+
+        else:
+
+            st.warning(
+                "Prediction results are not available. "
+                "Run compare_models.py first."
+            )
         # Probability Comparison
 
         probability_path = (
@@ -497,8 +526,13 @@ with tab2:
                 )
 
             with col3:
-                identical = bool(
-                    metrics["PROBABILITIES_IDENTICAL"]
+                raw_identical = metrics["PROBABILITIES_IDENTICAL"]
+
+                identical = (
+                    raw_identical
+                    if isinstance(raw_identical, (bool, np.bool_))
+                    else str(raw_identical).strip().lower()
+                         in {"true", "1", "yes"}
                 )
 
                 st.metric(
